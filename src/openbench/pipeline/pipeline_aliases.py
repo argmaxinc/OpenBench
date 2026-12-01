@@ -49,6 +49,7 @@ from .transcription import (
     SpeechAnalyzerPipeline,
     WhisperKitProTranscriptionPipeline,
     WhisperOSSTranscriptionPipeline,
+    YoobTranscriptionPipeline,
 )
 
 
@@ -631,6 +632,26 @@ def register_pipeline_aliases() -> None:
             "force_language": False,
         },
         description="Groq transcription pipeline using the whisper-large-v3 model. Requires `GROQ_API_KEY` env var.",
+    )
+
+    PipelineRegistry.register_alias(
+        "yoob-asr-pro-v1",
+        YoobTranscriptionPipeline,
+        default_config={
+            "model_id": "yoob-asr-pro-v1",
+            "force_language": False,
+        },
+        description="Yoob transcription pipeline using Yoob-ASR-Pro v1 through the hosted API. Requires `YOOB_API_KEY` env var.",
+    )
+
+    PipelineRegistry.register_alias(
+        "yoob-asr-turbo-v1",
+        YoobTranscriptionPipeline,
+        default_config={
+            "model_id": "yoob-asr-turbo-v1",
+            "force_language": False,
+        },
+        description="Yoob transcription pipeline using Yoob-ASR-Turbo v1 through the hosted API. Requires `YOOB_API_KEY` env var.",
     )
 
     ################# KEYWORD-ENABLED TRANSCRIPTION PIPELINES #################

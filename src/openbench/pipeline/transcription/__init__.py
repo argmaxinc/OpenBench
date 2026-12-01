@@ -16,6 +16,7 @@ from .transcription_openai import OpenAITranscriptionPipeline, OpenAITranscripti
 from .transcription_oss_whisper import WhisperOSSTranscriptionPipeline, WhisperOSSTranscriptionPipelineConfig
 from .transcription_pyannote import PyannoteTranscriptionPipeline, PyannoteTranscriptionPipelineConfig
 from .transcription_whisperkitpro import WhisperKitProTranscriptionConfig, WhisperKitProTranscriptionPipeline
+from .transcription_yoob import YoobTranscriptionConfig, YoobTranscriptionPipeline
 
 
 __all__ = [
@@ -40,4 +41,6 @@ __all__ = [
     "NeMoTranscriptionPipelineConfig",
     "PyannoteTranscriptionPipeline",
     "PyannoteTranscriptionPipelineConfig",
+    "YoobTranscriptionPipeline",
+    "YoobTranscriptionConfig",
 ]
