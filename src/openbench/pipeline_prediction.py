@@ -30,8 +30,8 @@ class DiarizationAnnotation(Annotation):
     @classmethod
     def from_pyannote_annotation(cls, pyannote_annotation: Annotation) -> "DiarizationAnnotation":
         diarization_annotation = cls(pyannote_annotation.uri)
-        for segment, _, speaker in pyannote_annotation.itertracks(yield_label=True):
-            diarization_annotation[segment] = speaker
+        for segment, track, speaker in pyannote_annotation.itertracks(yield_label=True):
+            diarization_annotation[segment, track] = speaker
         return diarization_annotation
 
     @classmethod
@@ -147,11 +147,11 @@ class DiarizationAnnotation(Annotation):
                     current_segment = Segment(current_segment.start, next_segment.end)
                 else:
                     # Add current merged segment
-                    merged_annotation[current_segment] = speaker_label
+                    merged_annotation[current_segment, speaker_label] = speaker_label
                     current_segment = next_segment
 
             # Add the last segment
-            merged_annotation[current_segment] = speaker_label
+            merged_annotation[current_segment, speaker_label] = speaker_label
 
         return merged_annotation
 
