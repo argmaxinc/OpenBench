@@ -3,14 +3,12 @@
 
 from pathlib import Path
 from typing import Callable
+from urllib.parse import quote
 
 import torch
 from argmaxtools.utils import get_fastest_device
 from nemo.collections.asr.models import SortformerEncLabelModel
-from nemo.collections.asr.parts.utils.speaker_utils import (
-    labels_to_pyannote_object,
-)
-from pyannote.audio.sample import Annotation
+from pyannote.core import Segment
 from pydantic import BaseModel, Field
 
 from ....dataset import DiarizationSample
@@ -25,6 +23,20 @@ SORTFORMER_MODEL_ID = "nvidia/diar_streaming_sortformer_4spk-v2"
 
 
 __all__ = ["NeMoSortformerPipeline", "NeMoSortformerPipelineConfig"]
+
+
+def _annotation_from_sortformer_labels(labels: list[str], recording_id: str) -> DiarizationAnnotation:
+    uri = quote(recording_id, safe="") or "recording"
+    if uri.casefold() in {"-nan", "na", "nan", "none", "null"}:
+        # A bare NA-like recording ID is treated as missing by the RTTM reader.
+        uri = f"%{ord(uri[0]):02X}{uri[1:]}"
+    annotation = DiarizationAnnotation(uri=uri)
+    for label in labels:
+        start, end, speaker = label.split()
+        segment = Segment(float(start), float(end))
+        # A segment can carry multiple speakers with identical boundaries.
+        annotation[segment, speaker] = speaker
+    return annotation
 
 
 class NeMoSortformerPipelineInput(BaseModel):
@@ -99,10 +111,11 @@ class NeMoSortformerPipeline(Pipeline):
                 dtype=(torch.float16 if self.config.use_float16 else torch.float32),
             ):
                 result = pipeline.diarize(str(inputs.audio_path), batch_size=1)
-            annot: Annotation = labels_to_pyannote_object(result[0])
+            # RTTM readers need a recording ID to group the serialized tracks.
+            annotation = _annotation_from_sortformer_labels(result[0], inputs.audio_path.stem)
             # Delete temp audio file
             inputs.audio_path.unlink()
-            return DiarizationAnnotation.from_pyannote_annotation(annot)
+            return annotation
 
         return call_pipeline
 
