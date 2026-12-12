@@ -51,7 +51,7 @@ class DiarizationDataset(BaseDataset[DiarizationSample]):
         annotation = DiarizationAnnotation()
         for start, end, speaker in zip(timestamps_start, timestamps_end, speakers):
             segment = Segment(start, end)
-            annotation[segment] = speaker
+            annotation[segment, speaker] = speaker
 
         # Prepare extra info
         extra_info: DiarizationExtraInfo = {}
