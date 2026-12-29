@@ -15,6 +15,7 @@ from .diarization import (
     PyannoteApiPipeline,
     PyAnnotePipeline,
     SpeakerKitPipeline,
+    TrelisDiarizationPipeline,
 )
 from .orchestration import (
     ArgmaxOpenSourceOrchestrationPipeline,
@@ -23,6 +24,7 @@ from .orchestration import (
     NeMoMTParakeetPipeline,
     OpenAIOrchestrationPipeline,
     PyannoteOrchestrationPipeline,
+    TrelisOrchestrationPipeline,
     WhisperKitProOrchestrationPipeline,
     WhisperXPipeline,
 )
@@ -201,6 +203,16 @@ def register_pipeline_aliases() -> None:
         description="ElevenLabs diarization pipeline. Requires API key from https://elevenlabs.io/. Set `ELEVENLABS_API_KEY` env var.",
     )
 
+    PipelineRegistry.register_alias(
+        "trelis-diarization",
+        TrelisDiarizationPipeline,
+        default_config={
+            "out_dir": "./trelis_diarization_results",
+            "model": "multispeaker",
+        },
+        description="Trelis diarization pipeline (speaker segments from multi-speaker transcription). Requires API key from https://trelis.com/api/. Set `TRELIS_API_KEY` env var.",
+    )
+
     ################# ORCHESTRATION PIPELINES #################
 
     PipelineRegistry.register_alias(
@@ -249,6 +261,16 @@ def register_pipeline_aliases() -> None:
             "model_id": "scribe_v2",
         },
         description="ElevenLabs orchestration pipeline with diarization. Requires API key from https://elevenlabs.io/. Set `ELEVENLABS_API_KEY` env var.",
+    )
+
+    PipelineRegistry.register_alias(
+        "trelis-orchestration",
+        TrelisOrchestrationPipeline,
+        default_config={
+            "out_dir": "./trelis_orchestration_results",
+            "model": "multispeaker",
+        },
+        description="Trelis multi-speaker transcription pipeline with speaker tags and word timestamps. Requires API key from https://trelis.com/api/. Set `TRELIS_API_KEY` env var.",
     )
 
     PipelineRegistry.register_alias(

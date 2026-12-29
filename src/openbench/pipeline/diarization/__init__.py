@@ -11,3 +11,4 @@ from .picovoice import *
 from .pyannote import *
 from .pyannote_api import *
 from .speakerkit import *
+from .trelis import *
