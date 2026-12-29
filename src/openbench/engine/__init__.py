@@ -21,6 +21,7 @@ from .pyannote_engine import (
     PyannoteApiTurn,
     PyannoteApiWord,
 )
+from .trelis_engine import TrelisApi, TrelisApiResponse, TrelisApiSegment
 from .whisperkitpro_engine import (
     WhisperKitPro,
     WhisperKitProConfig,
@@ -51,6 +52,9 @@ __all__ = [
     "PyannoteApiSegment",
     "PyannoteApiTurn",
     "PyannoteApiWord",
+    "TrelisApi",
+    "TrelisApiResponse",
+    "TrelisApiSegment",
     "WhisperKitPro",
     "WhisperKitProInput",
     "WhisperKitProOutput",

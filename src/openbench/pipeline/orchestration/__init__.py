@@ -10,6 +10,7 @@ from .orchestration_deepgram import DeepgramOrchestrationPipeline, DeepgramOrche
 from .orchestration_elevenlabs import ElevenLabsOrchestrationPipeline, ElevenLabsOrchestrationPipelineConfig
 from .orchestration_openai import OpenAIOrchestrationPipeline, OpenAIOrchestrationPipelineConfig
 from .orchestration_pyannote import PyannoteOrchestrationPipeline, PyannoteOrchestrationPipelineConfig
+from .orchestration_trelis import TrelisOrchestrationPipeline, TrelisOrchestrationPipelineConfig
 from .orchestration_whisperkitpro import WhisperKitProOrchestrationConfig, WhisperKitProOrchestrationPipeline
 from .whisperx import WhisperXPipeline, WhisperXPipelineConfig
 
@@ -31,4 +32,6 @@ __all__ = [
     "NeMoMTParakeetPipelineConfig",
     "PyannoteOrchestrationPipeline",
     "PyannoteOrchestrationPipelineConfig",
+    "TrelisOrchestrationPipeline",
+    "TrelisOrchestrationPipelineConfig",
 ]
